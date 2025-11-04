@@ -120,7 +120,7 @@ void cadastro(struct Paciente **p, int *qtd, int *capacidade) {
 }
 
     printf("\nNome: "); scanf(" %49[^\n]", (*p)[*qtd].nome);
-    printf("CPF: "); scanf(" %s", (*p)[*qtd].CPF);
+    printf("CPF: "); scanf(" %14s", (*p)[*qtd].CPF);
     printf("Idade: "); scanf("%d", &(*p)[*qtd].idade);
     printf("Sintoma: "); scanf(" %99[^\n]", (*p)[*qtd].sintoma);
     printf("Prioridade (1-3): "); scanf("%d", &(*p)[*qtd].prioridade);
@@ -149,8 +149,8 @@ int main() {
     do {
         printf("\n==== MENU - Digite o número para acessar ====\n");
         printf("1 - Cadastrar paciente\n");
-        printf("2 - Situação de paciente\n");
-        printf("3 - Lista de pacientes\n");
+        printf("2 - Situação de paciente na fila\n");
+        printf("3 - Lista de pacientes na fila\n");
         printf("4 - Alterar paciente\n");
         printf("5 - Atender paciente\n");
         printf("6 - Mostrar pacientes atendidos\n");
@@ -218,8 +218,8 @@ else if (opcao == 4) {
                 int info;
                 printf("1-Nome 2-CPF 3-Idade 4-Prioridade: ");
                 scanf("%d", &info);
-                if (info == 1) { printf("Novo nome: "); scanf(" %[^\n]", p[pos].nome); }
-                else if (info == 2) { printf("Novo CPF: "); scanf(" %s", p[pos].CPF); }
+                if (info == 1) { printf("Novo nome: "); scanf(" %49[^\n]", p[pos].nome); }
+                else if (info == 2) { printf("Novo CPF: "); scanf(" %14s", p[pos].CPF); }
                 else if (info == 3) { printf("Nova idade: "); scanf("%d", &p[pos].idade); }
                 else if (info == 4) { printf("Nova prioridade: "); scanf("%d", &p[pos].prioridade); }
                 printf("Alterado!\n");
